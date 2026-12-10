@@ -50,7 +50,7 @@ body {
   line-height: 1.5;
   color: var(--color-dark);
   background-color: var(--color-secondary);
-  background-image: url("./assets/images/background.webp");
+  background-image: url("assets/images/background.webp");
   -webkit-font-smoothing: antialiased;
   position: relative;
 }
@@ -433,7 +433,7 @@ strong {
 }
 
 .header {
-  background-image: url(./assets/images/photo_background.png);
+  background-image: url(assets/images/photo_background.png);
   background-color: var(--color-secondary);
   padding: 74px 0;
   height: 577px;
