@@ -231,7 +231,12 @@
   .small-text {
     font-size: 12px;
   }
-
+  .btn:hover,
+  .card:hover,
+  .anchors__btn:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-4px);
+  }
   .card {
     width: 220px;
     height: 340px;
@@ -737,6 +742,7 @@
   }
 
   .catalog__grid {
+    padding-bottom: 0;
     max-height: 400px;
   }
 
@@ -855,7 +861,7 @@
   }
 
   .categories__toggle {
-    display: flex;
+    display: flex !important;
     margin-top: 16px;
   }
 
@@ -1073,6 +1079,14 @@
 }
 
 @media (max-width: 375px) {
+  .card__content {
+    padding: 12px;
+  }
+  .card__price,
+  .card__notify {
+    max-height: 36px;
+    padding: 6px 16px;
+  }
   .card__service-badge {
     max-width: 100px;
   }

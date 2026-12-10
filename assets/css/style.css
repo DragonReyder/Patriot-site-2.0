@@ -28,6 +28,23 @@
 
 html {
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+}
+body::-webkit-scrollbar {
+  width: 12px;
+}
+
+body::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border: 3px solid var(--color-light);
+}
+.scroll-hidden {
+  -ms-overflow-style: none; /* IE/Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+.scroll-hidden::-webkit-scrollbar {
+  display: none; /* Chrome/Safari */
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -50,7 +67,7 @@ body {
   line-height: 1.5;
   color: var(--color-dark);
   background-color: var(--color-secondary);
-  background-image: url("../assets/images/background.webp");
+  background-image: url("../images/background.webp");
   -webkit-font-smoothing: antialiased;
   position: relative;
 }
@@ -433,7 +450,7 @@ strong {
 }
 
 .header {
-  background-image: url(../assets/images/photo_background.png);
+  background-image: url("../images/photo_background.png");
   background-color: var(--color-secondary);
   padding: 74px 0;
   height: 577px;
@@ -1768,8 +1785,6 @@ strong {
   padding-right: 4px;
   margin: 0 -4px;
   padding-left: 4px;
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-tertiary) transparent;
 }
 
 .modal__legal-body h3 {
@@ -2092,8 +2107,6 @@ strong {
   flex-wrap: wrap;
   gap: 12px;
   padding: 12px 0 54px 0;
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-tertiary) transparent;
 }
 
 .btn--order-detail {
@@ -2176,4 +2189,56 @@ strong {
     transform: none;
     transition: none;
   }
+}
+/* === УНИФИЦИРОВАННЫЙ СКРОЛЛБАР === */
+
+/* Для WebKit (Chrome, Safari, Edge, Opera) */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-light);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-tertiary);
+  border-radius: 5px;
+  border: 2px solid var(--color-light);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-secondary);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: var(--color-primary);
+}
+
+/* Для Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-tertiary) var(--color-light);
+}
+
+/* Для горизонтальных скроллов (платежи, категории в каталоге) */
+::-webkit-scrollbar-horizontal {
+  height: 8px;
+}
+
+/* Убираем скроллбар у элементов, где он не нужен визуально,
+   но оставляем функциональность */
+.ticker__wrapper::-webkit-scrollbar,
+.payment__cards::-webkit-scrollbar,
+.catalog__tabs::-webkit-scrollbar {
+  height: 6px;
+}
+
+.ticker__wrapper::-webkit-scrollbar-thumb,
+.payment__cards::-webkit-scrollbar-thumb,
+.catalog__tabs::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border-radius: 3px;
 }
