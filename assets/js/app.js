@@ -1,6 +1,5 @@
 "use strict";
 
-// Утилита для экранирования HTML (защита от XSS)
 function escapeHtml(str) {
   if (!str) return "";
   return String(str)
@@ -11,7 +10,6 @@ function escapeHtml(str) {
     .replace(/'/g, "&#039;");
 }
 
-// Проверка prefers-reduced-motion
 const prefersReducedMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)",
 ).matches;
@@ -631,7 +629,6 @@ class CatalogManager {
 
     this.bindCategoryButtons();
 
-    // Обработчик кнопки "Оформить под заказ"
     const orderBtn = document.getElementById("catalog-order-btn");
     if (orderBtn) {
       orderBtn.addEventListener("click", () => {
@@ -716,6 +713,9 @@ class CatalogManager {
   }
 
   renderCards(cards, grid) {
+    // Блок 1.1: добавляем role="list" на родитель
+    grid.setAttribute("role", "list");
+
     if (cards.length === 0) {
       grid.innerHTML =
         '<p style="margin:0 auto; text-align: center; padding: 40px; color: var(--color-dark);">Товары не найдены</p>';
@@ -736,22 +736,22 @@ class CatalogManager {
           .filter(Boolean)
           .join(" ");
 
-        // Убрана button-семантика для цены и уведомления
+        // Блок 1.2: убран aria-label, добавлен скрытый текст
         const priceHtml = isOutOfStock
-          ? `<div class="card__notify" aria-label="${escapeHtml(c.title)} — товар появится позже">от ${c.price} ₽</div>`
-          : `<div class="card__price" aria-label="Купить ${escapeHtml(c.title)} за ${c.price} рублей">от ${c.price} ₽</div>`;
+          ? `<div class="card__notify"><span class="visually-hidden">Товар появится позже, цена: </span>от ${c.price} ₽</div>`
+          : `<div class="card__price"><span class="visually-hidden">Цена: </span>от ${c.price} ₽</div>`;
 
         return `
         <article class="${classes}" role="listitem">
           <div class="card__image">
             <img src="${escapeHtml(c.image)}" alt="${escapeHtml(c.title)}" loading="lazy" />
-            <span class="card__article-badge" aria-label="Артикул ${escapeHtml(c.article)}">${escapeHtml(c.article)}</span>
+            <span class="card__article-badge"><span class="visually-hidden">Артикул: </span>${escapeHtml(c.article)}</span>
             ${hasService ? '<span class="card__service-badge">Можно с обслуживанием</span>' : ""}
             ${isOutOfStock ? '<div class="card__tag">Товар появится позже</div>' : ""}
           </div>
           <div class="card__content">
             <h3 class="card__title">${escapeHtml(c.title)}</h3>
-            ${hasDesc ? `<p class="card__subtitle">${escapeHtml(c.description)}</p>` : ""}
+            ${hasDesc ? `<p class="card__subtitle" tabindex="0">${escapeHtml(c.description)}</p>` : ""}
             ${priceHtml}
           </div>
         </article>
@@ -1105,7 +1105,8 @@ class Ticker {
 
   render() {
     if (!this.cardsCache) return;
-
+    // Блок 1.1: добавляем role="list" на родитель
+    this.track.setAttribute("role", "list");
     this.track.innerHTML = this.cardsCache
       .map((c) => this.renderCard(c))
       .join("");
@@ -1123,22 +1124,22 @@ class Ticker {
       .filter(Boolean)
       .join(" ");
 
-    // Убрана button-семантика
+    // Блок 1.2: убран aria-label, добавлен скрытый текст
     const priceHtml = isOutOfStock
-      ? `<div class="card__notify" aria-label="${escapeHtml(c.title)} — товар появится позже">от ${c.price} ₽</div>`
-      : `<div class="card__price" aria-label="Купить ${escapeHtml(c.title)} за ${c.price} рублей">от ${c.price} ₽</div>`;
+      ? `<div class="card__notify"><span class="visually-hidden">Товар появится позже, цена: </span>от ${c.price} ₽</div>`
+      : `<div class="card__price"><span class="visually-hidden">Цена: </span>от ${c.price} ₽</div>`;
 
     return `
       <article class="${classes}" role="listitem">
         <div class="card__image">
           <img src="${escapeHtml(c.image)}" alt="${escapeHtml(c.title)}" loading="lazy" />
-          <span class="card__article-badge" aria-label="Артикул ${escapeHtml(c.article)}">${escapeHtml(c.article)}</span>
+          <span class="card__article-badge"><span class="visually-hidden">Артикул: </span>${escapeHtml(c.article)}</span>
           ${hasService ? '<span class="card__service-badge">Можно с обслуживанием</span>' : ""}
           ${isOutOfStock ? '<div class="card__tag">Товар появится позже</div>' : ""}
         </div>
         <div class="card__content">
           <h3 class="card__title">${escapeHtml(c.title)}</h3>
-          ${hasDesc ? `<p class="card__subtitle">${escapeHtml(c.description)}</p>` : ""}
+          ${hasDesc ? `<p class="card__subtitle" tabindex="0">${escapeHtml(c.description)}</p>` : ""}
           ${priceHtml}
         </div>
       </article>
