@@ -68,6 +68,8 @@ body {
   color: var(--color-dark);
   background-color: var(--color-secondary);
   background-image: url("../images/background_opt.webp");
+  background-size: contain;
+  background-attachment: scroll; /* НЕ fixed — на мобильных ломает скролл */
   -webkit-font-smoothing: antialiased;
   position: relative;
 }
@@ -471,6 +473,9 @@ strong {
 .header {
   background-image: url("../images/photo_background_opt.webp");
   background-color: var(--color-secondary);
+  background-size: cover;
+  background-position: top;
+  background-repeat: no-repeat;
   padding: 74px 0;
   height: 577px;
   position: relative;

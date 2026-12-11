@@ -713,7 +713,6 @@ class CatalogManager {
   }
 
   renderCards(cards, grid) {
-    // Блок 1.1: добавляем role="list" на родитель
     grid.setAttribute("role", "list");
 
     if (cards.length === 0) {
@@ -736,7 +735,6 @@ class CatalogManager {
           .filter(Boolean)
           .join(" ");
 
-        // Блок 1.2: убран aria-label, добавлен скрытый текст
         const priceHtml = isOutOfStock
           ? `<div class="card__notify"><span class="visually-hidden">Товар появится позже, цена: </span>от ${c.price} ₽</div>`
           : `<div class="card__price"><span class="visually-hidden">Цена: </span>от ${c.price} ₽</div>`;
@@ -1077,6 +1075,7 @@ class Ticker {
     this.isPaused = false;
     this.cardsCache = null;
     this.resizeTimeout = null;
+    this.cachedGap = 24; // Значение по умолчанию, будет обновлено после рендера
 
     this.getVisibleCount = () => {
       const width = window.innerWidth;
@@ -1088,6 +1087,7 @@ class Ticker {
     API.getCards().then((cards) => {
       this.cardsCache = cards.slice(0, 12);
       this.render();
+      this.cacheGap(); // Кэшируем gap после рендера
       this.startAutoPlay();
     });
 
@@ -1098,14 +1098,19 @@ class Ticker {
       clearTimeout(this.resizeTimeout);
       this.resizeTimeout = setTimeout(() => {
         this.currentIndex = 0;
+        this.cacheGap(); // Обновляем кэш при resize
         this.updatePosition();
       }, 150);
     });
   }
 
+  // Новый метод для кэширования gap
+  cacheGap() {
+    this.cachedGap = parseFloat(getComputedStyle(this.track).gap) || 24;
+  }
+
   render() {
     if (!this.cardsCache) return;
-    // Блок 1.1: добавляем role="list" на родитель
     this.track.setAttribute("role", "list");
     this.track.innerHTML = this.cardsCache
       .map((c) => this.renderCard(c))
@@ -1124,7 +1129,6 @@ class Ticker {
       .filter(Boolean)
       .join(" ");
 
-    // Блок 1.2: убран aria-label, добавлен скрытый текст
     const priceHtml = isOutOfStock
       ? `<div class="card__notify"><span class="visually-hidden">Товар появится позже, цена: </span>от ${c.price} ₽</div>`
       : `<div class="card__price"><span class="visually-hidden">Цена: </span>от ${c.price} ₽</div>`;
@@ -1176,7 +1180,7 @@ class Ticker {
     if (cards.length === 0) return;
 
     const card = cards[0];
-    const gap = parseFloat(getComputedStyle(this.track).gap) || 24;
+    const gap = this.cachedGap; // Используем кэшированное значение вместо getComputedStyle
     const cardWidth = card.offsetWidth + gap;
     const offset = -this.currentIndex * cardWidth;
 
