@@ -1149,7 +1149,7 @@ class Ticker {
   startAutoPlay() {
     if (prefersReducedMotion) return;
     this.stopAutoPlay();
-    this.intervalId = setInterval(() => this.next(), 2000);
+    this.intervalId = setInterval(() => this.next(), 1000);
   }
 
   stopAutoPlay() {
